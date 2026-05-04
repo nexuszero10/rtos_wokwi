@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -223.8, "left": -141.2, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 48.6, "left": -144.6, "attrs": {} },
+    { "type": "wokwi-servo", "id": "servo1", "top": 74.8, "left": 182.4, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -186, "left": 13.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -110.4,
+      "left": -0.55,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "uno:5V", "servo1:V+", "red", [ "v28.7", "h157.4", "v-134.5" ] ],
+    [ "servo1:PWM", "uno:9", "green", [ "h-28.8", "v-105.4", "h-135.2" ] ],
+    [ "servo1:GND", "uno:GND.2", "black", [ "h-19.2", "v134.4", "h-138.3" ] ],
+    [ "led1:A", "bb1:17t.d", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:16t.d", "", [ "$bb" ] ],
+    [ "bb1:17t.e", "uno:13", "yellow", [ "v163.2", "h-58" ] ],
+    [ "r1:1", "bb1:16t.e", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:16b.i", "", [ "$bb" ] ],
+    [ "uno:GND.1", "bb1:bn.7", "cyan", [ "v0" ] ],
+    [ "bb1:16b.j", "bb1:bn.12", "magenta", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
